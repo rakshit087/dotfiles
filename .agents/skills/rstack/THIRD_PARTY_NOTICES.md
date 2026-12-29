@@ -6,6 +6,9 @@ Some skills in this folder adapt ideas from:
 - Matt Pocock's skills: https://github.com/mattpocock/skills
 - Superpowers: https://github.com/obra/superpowers
 
+The `architect` skill is adapted from `improve-codebase-architecture` and `codebase-design` in
+Matt Pocock's skills (https://github.com/mattpocock/skills), MIT, Copyright (c) 2026 Matt Pocock.
+
 Copyright (c) 2026 Lauren Tan  
 Copyright (c) 2026 Matt Pocock  
 Copyright (c) 2025 Jesse Vincent
