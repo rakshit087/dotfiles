@@ -13,24 +13,13 @@ FAILED=()
 
 # Skills linked into ~/.claude/skills
 SKILLS=(
-  caveman
-  context7-mcp
   rstack
 )
 
 # plugin@marketplace | where the marketplace comes from (- = built in) | on or off
 PLUGINS=(
-  "caveman@caveman|JuliusBrussee/caveman|off"
-  # "ponytail@ponytail|DietrichGebert/ponytail|on"   # undecided, not installed on the old Mac
-  "claude-code-setup@anthropic-plugin-directory|-|on"
-  "code-review-anthropics@anthropic-plugin-directory|-|on"
-  "code-simplifier@anthropic-plugin-directory|-|on"
   "fast-ios@fast-ios|aaryanporwal/fast-ios|on"
-  "frontend-design@anthropic-plugin-directory|-|on"
-  "mattpocock-skills@claude-plugins-official|anthropics/claude-plugins-official|on"
-  "skill-creator@anthropic-plugin-directory|-|on"
   "slack@anthropic-plugin-directory|-|on"
-  "superpowers@anthropic-plugin-directory|-|on"
   "swift-lsp@claude-plugins-official|anthropics/claude-plugins-official|on"
   "typescript-lsp@claude-plugins-official|anthropics/claude-plugins-official|on"
 )

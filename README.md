@@ -18,13 +18,14 @@ It can be run again at any time. Finished steps are skipped, and a file it repla
 | `Brewfile` | Homebrew tools and apps |
 | `setup.sh` | the script; the lists of skills and plugins are at the top |
 | `.config/` | fish, neovim, herdr and the global git ignore |
-| `.agents/skills/` | the real skill files; `.claude/skills/` holds links to them |
+| `.agents/skills/` | the real skill files; `.claude/skills/` holds links to the ones Claude Code uses |
 | `.claude/CLAUDE.md` | general instructions for Claude Code |
 | `.claude/settings.global.json` | general Claude Code settings, merged into the ones on the Mac |
-| `.claude/plain.md` | **proposed**, not used by anything yet: a possible replacement for the caveman style |
 | `hosts` | block list, not installed by the script |
 
-To drop a skill or a plugin, delete its line at the top of `setup.sh`. Caveman is one skill line and one plugin line, and is also named under "Response style" in `CLAUDE.md`. Ponytail is one plugin line, switched off with `#`.
+To drop a skill or a plugin, delete its line at the top of `setup.sh`.
+
+If `~/.claude/skills/rstack` is a copy and not a link, as on the first Mac, run `./setup.sh` once this branch is merged. It moves the copy to `~/.dotfiles-backup/<date>/` and puts a link to this repository in its place. After that, a `git pull` here updates the skills.
 
 ## Manual steps
 
@@ -35,7 +36,7 @@ To drop a skill or a plugin, delete its line at the top of `setup.sh`. Caveman i
 5. Sign in to `gh`, `glab`, `aws`, Slack, Notion and the other apps. Set the git name, email and signing key.
 6. Allow the app permissions macOS asks for: Accessibility, Screen Recording, Microphone and Notifications.
 7. Make fish the login shell: add `/opt/homebrew/bin/fish` to `/etc/shells`, then run `chsh -s /opt/homebrew/bin/fish`.
-8. Optional: `fast-ios on` for light iOS simulators, `herdr integration install claude`, the Adrafinil hooks for Claude Code from the Adrafinil app, and AWS skills with `aws agent-toolkit add-skill`.
+8. Optional: `fast-ios on` for light iOS simulators, `herdr integration install claude`, the Adrafinil hooks for Claude Code from the Adrafinil app, and AWS skills for the pi coding agent with `aws agent-toolkit add-skill --skill-name <name> --agent pi`. Without `--agent`, they are also added to Claude Code, where they are switched off on purpose.
 9. Optional: use the `hosts` block list by adding it to `/etc/hosts`.
 
 ## Licences

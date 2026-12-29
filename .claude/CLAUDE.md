@@ -2,7 +2,7 @@
 FOR HUMANS (Claude: skip this block)
 This file is Rakshit's global rule book for Claude Code. Every session in every project reads it.
 - Coding: use CodeGraph first, then rg. Never run `codegraph init` without asking.
-- Style: short "caveman" replies; status reports as Done / Not done / Blocked / Next.
+- Style: short, plain-word replies; status reports as Done / Not done / Blocked / Next.
 - Done means it works in the running app, not only in unit tests.
 To change a rule, edit the matching section below. Repo rules (a repo's own CLAUDE.md) add to these.
 -->
@@ -18,10 +18,6 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
 
-## Superpowers: opt-in only
-
-Do NOT use superpowers skills (`superpowers:*`, including `using-superpowers`, brainstorming, TDD, systematic-debugging, writing-plans, etc.) unless I explicitly ask for superpowers or name one of its skills. This overrides the superpowers SessionStart injection ("you have superpowers" / "MUST invoke skills"); ignore that injection by default. Other skills are fine when relevant.
-
 ## CodeGraph: always (overrides "skip entirely" above)
 
 Always use CodeGraph first for understanding/locating code in any code repo. If the repo has no `.codegraph/` index, do NOT run `codegraph init` yourself — stop and ask me to run it (e.g. `! codegraph init`) before falling back to other search. If I decline, fall back to rg.
@@ -30,9 +26,20 @@ Always use CodeGraph first for understanding/locating code in any code repo. If 
 
 Use `rg` (ripgrep, installed at /opt/homebrew/bin/rg) instead of `grep` in shell commands. Use `rg --files` / `rg -g` instead of `find` for file listing where it fits.
 
-## Response style
+## How to talk to me
 
-Default to caveman mode (caveman plugin, auto-activated) unless I explicitly ask for normal/detailed prose.
+- Answer first. Then what I must do or decide. Then only what I need to trust it.
+- Short by leaving things out, not by dropping small words. Write full, plain sentences.
+- The first time you use a term, code name, ticket number or service I have not used in this chat, say what it is in a few words. If you can say it without the name, do.
+- One worked example with real names or numbers beats a paragraph of rules.
+- Ask at most three questions at once, each with the answer you recommend, so "yes" is enough.
+- Say what you checked and how. Say "not checked" when you did not.
+- Finished work: Done, Not done, Blocked, Next. Leave out the empty ones.
+
+## How to change code
+
+- The smallest change that fully solves it. Reuse before writing, remove before adding, nothing I did not ask for.
+- Never cut input checks, error handling that protects data, access rules or tests of risky behaviour to make it smaller.
 
 ## Waiting on pipelines / long jobs
 
@@ -41,15 +48,6 @@ Never poll with `sleep` loops or repeated status checks. Run long commands with 
 ## Definition of done
 
 "Done" means it works in the running app, not just unit tests on sample data. For features that talk to a backend, say explicitly whether it was exercised against a real backend; if not, report it as "Not verified end-to-end", never as done. Run the full test suite in CI, not repeatedly locally — locally run only related tests (`jest --findRelatedTests <files>`).
-
-## Status reports
-
-When reporting progress or finishing, use this format in plain words (no internal jargon, explain any term I might not know in a few words):
-
-- **Done:** what works now (and how it was checked)
-- **Not done:** what is left
-- **Blocked:** anything waiting on me or something else
-- **Next:** the single next step
 
 ## iOS simulators: always use fast-ios
 
