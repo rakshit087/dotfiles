@@ -40,4 +40,4 @@ To drop a skill or a plugin, delete its line at the top of `setup.sh`. Caveman i
 
 ## Licences
 
-`.agents/skills/rstack` is MIT licensed. See the `LICENSE` and `THIRD_PARTY_NOTICES.md` in that folder. The `architect` skill is adapted from `improve-codebase-architecture` and `codebase-design` in [Matt Pocock's skills](https://github.com/mattpocock/skills).
+`.agents/skills/rstack` holds nine skills: lead, shape, build, review, architect, make-prove, debug, land and retro. It is MIT licensed. See the `LICENSE` and `THIRD_PARTY_NOTICES.md` in that folder. The `architect` skill is adapted from `improve-codebase-architecture` and `codebase-design` in [Matt Pocock's skills](https://github.com/mattpocock/skills).
