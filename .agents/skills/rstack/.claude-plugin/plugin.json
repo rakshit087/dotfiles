@@ -1,0 +1,7 @@
+{
+  "name": "rstack",
+  "version": "0.1.0",
+  "description": "Eight small skills that take work from idea to live: shape, build, review, architect, make-prove, debug, land and retro.",
+  "author": { "name": "Rakshit Arora" },
+  "license": "MIT"
+}

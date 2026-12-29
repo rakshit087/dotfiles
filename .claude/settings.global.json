@@ -1,0 +1,21 @@
+{
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "codegraph prompt-hook" }] }
+    ]
+  },
+  "model": "opus",
+  "modelSettings": {
+    "claude-fable-5-2": { "effortLevel": "xhigh" },
+    "claude-opus-5-6": { "effortLevel": "medium" }
+  },
+  "permissions": { "allow": ["mcp__codegraph__*"] },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$HOME/.claude/statusline.sh\"",
+    "padding": 0
+  },
+  "switchModelsOnFlag": true,
+  "theme": "dark"
+}
