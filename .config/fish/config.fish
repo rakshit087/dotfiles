@@ -52,10 +52,6 @@ export GPG_TTY=$(tty)
 #homebrew
 #eval "$(/opt/homebrew/bin/brew shellenv fish)"
 
-# claude accounts
-#alias claude-gs="CLAUDE_CONFIG_DIR=~/.claude-gs claude"
-#alias claude-knot="CLAUDE_CONFIG_DIR=~/.claude claude"
-
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 #if test -f /opt/homebrew/Caskroom/miniforge/base/bin/conda
@@ -69,3 +65,5 @@ export GPG_TTY=$(tty)
 #end
 # <<< conda initialize <<<
 
+# user-installed tools (claude, bsk, codegraph, rust)
+fish_add_path --path $HOME/.local/bin $HOME/.cargo/bin
