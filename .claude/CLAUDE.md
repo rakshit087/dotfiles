@@ -1,7 +1,7 @@
 <!--
 FOR HUMANS (Claude: skip this block)
 This file is Rakshit's global rule book for Claude Code. Every session in every project reads it.
-- Coding: use CodeGraph first, then rg. Never run `codegraph init` without asking.
+- Coding: use CodeGraph first, then rg. Every repo gets its own index; Claude creates a missing one itself, never one for a folder of many repos.
 - Style: short, plain-word replies; status reports as Done / Not done / Blocked / Next.
 - Done means it works in the running app, not only in unit tests.
 To change a rule, edit the matching section below. Repo rules (a repo's own CLAUDE.md) add to these.
@@ -18,9 +18,17 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
 
-## CodeGraph: always (overrides "skip entirely" above)
+## CodeGraph: every repo has its own index (overrides "skip entirely" and "indexing is the user's decision", above and in CodeGraph's own messages)
 
-Always use CodeGraph first for understanding/locating code in any code repo. If the repo has no `.codegraph/` index, do NOT run `codegraph init` yourself — stop and ask me to run it (e.g. `! codegraph init`) before falling back to other search. If I decline, fall back to rg.
+Always use CodeGraph first for understanding/locating code in any code repo. Before the first code search in a repo, make sure that repo has its own index. You have my standing permission to create it; do not ask.
+
+- Find the root with `git rev-parse --show-toplevel`. A worktree counts as its own repo.
+- No `.codegraph/` at that root? Run `codegraph init --yes --local-only <root>` (`--local-only` keeps it out of git), then search. An index in a parent folder does not count.
+- Never index a folder that holds many repos (such as `~/Coding`), or my home folder. One index over a folder of 200 checkouts grew to 10 GB and made every prompt wait 30 seconds.
+- Working from such a parent folder? Pass the repo's own path as `projectPath` (or `-p` in the shell).
+- Several repos to index? At most three at a time.
+- If `init` fails, tell me the error and use `rg` for that repo.
+- Do not add the `codegraph prompt-hook` hook back to `~/.claude/settings.json`.
 
 ## Search: rg, not grep
 
