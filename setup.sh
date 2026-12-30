@@ -11,14 +11,10 @@ FAILED=()
 
 # ---------- lists: delete a line to drop that item ----------
 
-# Skills linked into ~/.claude/skills
-SKILLS=(
-  rstack
-)
-
 # plugin@marketplace | where the marketplace comes from (- = built in) | on or off
 PLUGINS=(
   "fast-ios@fast-ios|aaryanporwal/fast-ios|on"
+  "rstack@rstack|rakshit087/rstack|on"
   "slack@anthropic-plugin-directory|-|on"
   "swift-lsp@claude-plugins-official|anthropics/claude-plugins-official|on"
   "typescript-lsp@claude-plugins-official|anthropics/claude-plugins-official|on"
@@ -128,15 +124,14 @@ sh_args() {
 }
 
 setup_claude() {
-  say "Claude Code: instructions, settings, skills"
-  local s target="$HOME/.claude/settings.json" merged
+  say "Claude Code: instructions and settings"
+  local target="$HOME/.claude/settings.json" merged
   if [ -f "$HOME/.claude/CLAUDE.md" ] && [ ! -L "$HOME/.claude/CLAUDE.md" ] && [ ! -e "$HOME/.claude/CLAUDE.private.md" ]; then
     note "kept your own CLAUDE.md: move its private rules to ~/.claude/CLAUDE.private.md, then run this again"
   else
     link .claude/CLAUDE.md
   fi
   link .claude/statusline.sh
-  for s in "${SKILLS[@]}"; do link ".claude/skills/$s"; done
 
   # Settings are merged, not linked: Claude Code writes to this file, and private
   # values must not end up in the repository. What is already on the Mac wins.
